@@ -21,6 +21,8 @@ export function clearResultElement(resultElement, lang) {
     }
     const resultControls = document.getElementById("resultControls");
     if (resultControls) resultControls.style.display = 'none';
+    const resultStatus = document.getElementById("resultStatus");
+    if (resultStatus) resultStatus.textContent = '';
 
     if(lang.buttonclear) {
         const clearButton = document.getElementById("clearButton");
@@ -49,6 +51,7 @@ export function clearResult(lang) {
 export function toggleCheckmark(checkmarkSpan, storageKey) {
     const newValue = toggleStoredBoolean(storageKey);
     checkmarkSpan.style.display = newValue ? '' : 'none';
+    checkmarkSpan.parentElement?.setAttribute('aria-pressed', newValue);
 }
 
 /**
@@ -74,6 +77,8 @@ export function parseText(lang) {
     }
 
     toggleResultControls(parsedData.data.length > 0);
+    const resultStatus = document.getElementById("resultStatus");
+    if (resultStatus) resultStatus.textContent = lang.resultsready || '';
     return parsedData;
 }
 
@@ -196,6 +201,7 @@ export function updateTempTableNameChecks(mode) {
         if (check) {
             check.style.display = item.dataset.tempTableNames === mode ? '' : 'none';
         }
+        item.setAttribute('aria-pressed', item.dataset.tempTableNames === mode);
     });
 }
 
@@ -222,7 +228,10 @@ export function initializeUI(lang) {
     // Set up scrollbar option
     if(getTableScrollbarPreference()) {
         const scrollbarOption = document.getElementById("scrollbarOptionCheck");
-        if (scrollbarOption) scrollbarOption.style.display = '';
+        if (scrollbarOption) {
+            scrollbarOption.style.display = '';
+            scrollbarOption.parentElement?.setAttribute('aria-pressed', 'true');
+        }
     }
     
     // Set up button handlers

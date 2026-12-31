@@ -110,6 +110,11 @@ td {
     width: min(550px, 100%);
 }
 
+/* Keeps each number and time on one line on small screens */
+td.statsio-column-right {
+    white-space: nowrap;
+}
+
 .statsio-total {
     font-weight: bold;
 }
@@ -152,6 +157,11 @@ td {
     margin-top: 70px;
     border-top: 1px solid #e5e5e5;
     background-color: #f5f5f5;
+}
+
+/* Bootstrap's link blue is too pale on the gray footer */
+.footer a {
+    color: #0a58ca;
 }
         
 .scroll-to-top {

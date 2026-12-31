@@ -10,6 +10,7 @@ vi.mock('datatables.net-bs5', () => {
         return { destroy: mockDestroy };
     });
 
+    mockDataTable.tables = () => ({ columns: { adjust: vi.fn() } });
     mockDataTable.render = {
         number: vi.fn().mockImplementation((thousand, decimal) => {
             return (data) => {
@@ -61,6 +62,7 @@ describe('displayParsedData', () => {
         // Create mock elements
         mockElements = {
             result: {
+                style: {},
                 appendChild: vi.fn()
             }
         };

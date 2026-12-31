@@ -123,6 +123,7 @@ function createDataTable(tableid, data, columns, showScrollbar = false) {
         dom: 't',
         ordering: true,
         searching: false,
+        autoWidth: showScrollbar,
         paging: false,
         scrollY: showScrollbar ? '200px' : '', // any other value, even false, splits the table into three
         scrollCollapse: showScrollbar ? true : false,
@@ -707,6 +708,10 @@ function displayTimeTotalTable(executiondata, compiledata, lang) {
 export function displayParsedData(parsedData, showScrollbar, lang, tempTableNameMode = tempTableNameModes.QueryName) {
     let outputElement = document.getElementById('result');
 
+    // DataTables measures the page for every table it creates, which takes
+    // many seconds for hundreds of tables unless the results are hidden
+    outputElement.style.display = 'none';
+
     for (let i = 0; i < parsedData.data.length; i++) {
         let rowData = parsedData.data[i];
 
@@ -750,6 +755,12 @@ export function displayParsedData(parsedData, showScrollbar, lang, tempTableName
         createDataTable(parsedData.total.iototal.tableid, parsedData.total.iototal.data, totalsColumns, showScrollbar);
     }
     outputElement.appendChild(displayTimeTotalTable(parsedData.total.executiontotal, parsedData.total.compiletotal, lang));
+
+    outputElement.style.display = '';
+    // Tables with scrollbars have a separate header, which needs the shown widths
+    if (showScrollbar) {
+        DataTable.tables({ visible: true, api: true }).columns.adjust();
+    }
 }
 
 // Export internal functions for testing

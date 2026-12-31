@@ -70,12 +70,14 @@ describe('UI Module', () => {
             },
             exampleOptionCheck: {
                 parentElement: {
+                    setAttribute: vi.fn(),
                     onclick: null
                 }
             },
             scrollbarOptionCheck: {
                 style: { display: 'none' },
                 parentElement: {
+                    setAttribute: vi.fn(),
                     onclick: null
                 }
             },

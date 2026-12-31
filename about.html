@@ -10,8 +10,17 @@
         <!-- Le styles -->
         <link href="favicon.png" rel="icon" type="image/png" />
 
-      <script type="module" crossorigin src="./assets/bootstrap.esm-CxLK70hI.js"></script>
-      <link rel="stylesheet" crossorigin href="./assets/bootstrap-BRlzKIfK.css">
+        <!-- DataTables and the page itself set inline styles, but only this site's own scripts may run -->
+        <meta http-equiv="Content-Security-Policy"
+            content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://greeky.report-uri.com; base-uri 'none'; form-action 'none'">
+        <script type="text/json" id="csp-report-uri">
+        {"keys" : ["blockedURI", "columnNumber", "disposition", "documentURI", "effectiveDirective", "lineNumber", "originalPolicy", "referrer", "sample", "sourceFile", "statusCode", "violatedDirective"],
+        "reportUri" : "https://greeky.report-uri.com/r/d/csp/enforce"}
+        </script>
+        <script src="/csp-report.js"></script>
+
+      <script type="module" crossorigin src="./assets/bootstrap.esm-B0wBJABG.js"></script>
+      <link rel="stylesheet" crossorigin href="./assets/bootstrap-BTGBed0B.css">
     </head>
 
     <body>

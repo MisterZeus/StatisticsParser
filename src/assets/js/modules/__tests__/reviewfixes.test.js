@@ -9,6 +9,7 @@ import langEs from '../../../../public/data/languagetext-es.json';
 import langPt from '../../../../public/data/languagetext-pt-br.json';
 
 const pageHtml = readFileSync('src/index.html', 'utf8');
+const counterScript = readFileSync('src/public/goatcounter.js', 'utf8');
 const io = (name, stats = 'Scan count 1, logical reads 2.') => `Table '${name}'. ${stats}`;
 
 function show(text, lang = langEn) {
@@ -18,8 +19,15 @@ function show(text, lang = langEn) {
 }
 
 describe('visitor counter', () => {
-    const counterFor = search => new JSDOM(pageHtml, { url: `https://greeky.org/StatisticsParser/${search}`, runScripts: 'dangerously' })
-        .window.document.querySelectorAll('script[data-goatcounter]').length;
+    const counterFor = search => {
+        const { window } = new JSDOM(pageHtml, { url: `https://greeky.org/StatisticsParser/${search}`, runScripts: 'outside-only' });
+        window.eval(counterScript);
+        return window.document.querySelectorAll('script[data-goatcounter]').length;
+    };
+
+    it('should be on the page', () => {
+        expect(pageHtml).toContain('<script src="./goatcounter.js"></script>');
+    });
 
     it('should load on ordinary visits', () => {
         expect(counterFor('')).toBe(1);

@@ -42,7 +42,7 @@ npx vitest run src/assets/js/modules/__tests__/parser.test.js
 
 **Language files** live in [src/public/data/](src/public/data/) (`languagetext-en.json`, `-es.json`, `-it.json`, `-pt-br.json`). They contain both UI strings and the parsing keywords (e.g., `lang.table`) used to match SQL Server output in different locales. Always update all four language files when adding new text.
 
-**URL parameters:** `?lang=es` switches language; `#data=<encoded>` pre-populates the textarea without sending the text to the web host. The older `?data=<encoded>` still works, but does send it. GoatCounter must not load on either kind of visit, because it records the page address.
+**URL parameters:** `?lang=es` switches language; `#data=<encoded>` pre-populates the textarea without sending the text to the web host. The older `?data=<encoded>` still works, but does send it. GoatCounter must not load on either kind of visit, because it records the page address. Its loader is [src/public/goatcounter.js](src/public/goatcounter.js), not inline, because the pages' Content-Security-Policy only runs scripts from files.
 
 ## Build Configuration Notes
 

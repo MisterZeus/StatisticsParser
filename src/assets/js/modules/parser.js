@@ -135,9 +135,11 @@ class CompletionTimeInfo {
 
 // Utility functions
 
-function processTimeRegEx(preText, postText) {
-    const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return new RegExp("(.*" + escapeRegex(preText) + "+)(.*?)(\\s+" + escapeRegex(postText) + ".*)");
+// Reads the whole number between a label and its unit, e.g. 15 from 'CPU time = 15 ms'
+function getTimeValue(text, label, unit) {
+    const labelStart = text.lastIndexOf(label);
+    const match = labelStart === -1 ? null : text.slice(labelStart + label.length).match(/^\s*(\d+)\s+(.*)/);
+    return match?.[2].startsWith(unit) ? Number.parseInt(match[1], 10) : NaN;
 }
 
 // Data processing functions
@@ -330,12 +332,8 @@ function loadStatsIOInfo(linenumber, rownumber, columns, values, lang) {
 function getTimeData(linenumber, line = '', cputime, elapsedtime, milliseconds, rowtype) {
     const section = line.split(',');
     if (section.length < 2) return null;
-    const re = processTimeRegEx(cputime, milliseconds);
-    const re2 = processTimeRegEx(elapsedtime, milliseconds);
-    const cpu = section[0].replace(re, "$2").trim();
-    const elapsed = section[1].replace(re2, "$2").trim();
-    const cpuValue = Number.parseInt(cpu, 10);
-    const elapsedValue = Number.parseInt(elapsed, 10);
+    const cpuValue = getTimeValue(section[0], cputime, milliseconds);
+    const elapsedValue = getTimeValue(section[1], elapsedtime, milliseconds);
 
     if (!Number.isFinite(cpuValue) || !Number.isFinite(elapsedValue)) return null;
 
@@ -411,7 +409,13 @@ function statsIOGrandTotalComputePercentLogicalRead(statInfos, statTotal) {
 
 function determineSummaryRow(timedata, executionTotal, compileTotal) {
 
-    if (timedata.cpu === 0 && timedata.elapsed === 0) {
+    // With no execution times counted yet, there is nothing to summarize
+    if (executionTotal.cpu === 0 && executionTotal.elapsed === 0) {
+        return false;
+    }
+
+    // Times this short would match on the 5 ms margin below alone, so they say nothing
+    if (timedata.cpu === 0 && timedata.elapsed <= 5) {
         return false;
     }
 

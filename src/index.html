@@ -11,20 +11,19 @@
         <link href="favicon.png" rel="icon" type="image/png" />
         <link rel="stylesheet" href="./styles/styles.scss">
 
+        <!-- DataTables and the page itself set inline styles, but only this site's own scripts and GoatCounter may run -->
+        <meta http-equiv="Content-Security-Policy"
+            content="default-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://greeky.goatcounter.com; connect-src 'self' https://greeky.goatcounter.com https://greeky.report-uri.com; base-uri 'none'; form-action 'none'">
+        <script type="text/json" id="csp-report-uri">
+        {"keys" : ["blockedURI", "columnNumber", "disposition", "documentURI", "effectiveDirective", "lineNumber", "originalPolicy", "referrer", "sample", "sourceFile", "statusCode", "violatedDirective"],
+        "reportUri" : "https://greeky.report-uri.com/r/d/csp/enforce"}
+        </script>
+        <script src="/csp-report.js"></script>
+
         <!-- GoatCounter records the page address and referrer, so visits that carry
             pasted statistics in #data= or ?data= are not counted at all -->
         <meta name="referrer" content="strict-origin">
-        <script>
-            if (![location.search, location.hash.slice(1)].some(part => new URLSearchParams(part).has('data'))) {
-                const counter = document.createElement('script');
-                counter.dataset.goatcounter = 'https://greeky.goatcounter.com/count';
-                counter.async = true;
-                counter.src = 'https://gc.zgo.at/count.v5.js';
-                counter.integrity = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
-                counter.crossOrigin = 'anonymous';
-                document.head.append(counter);
-            }
-        </script>
+        <script src="./goatcounter.js"></script>
     </head>
 
     <body>
@@ -86,8 +85,8 @@
                     formatted and totaled. Enjoy.
                 </div>
                 <div>
-                    <img src="./img/statsparser_light_max.png"
-                        alt="Statistics Parser Logo" style="max-width: 100px;">
+                    <img src="./img/statsparser_light_small.png"
+                        alt="Statistics Parser Logo" width="100" height="100">
                 </div>
             </div>
 
@@ -107,7 +106,7 @@
                             <span aria-hidden="true">&#9881;</span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#" role="button">
+                            <li><a class="dropdown-item" href="#" role="button" aria-pressed="false">
                                     <span id="scrollbarOptionCheck"
                                         style="display:none"
                                         aria-hidden="true">&#10003;</span>
@@ -158,7 +157,8 @@
                     Copy Result
                 </button>
             </div>
-            <div id="result" aria-live="polite"></div>
+            <div id="resultStatus" class="visually-hidden" role="status"></div>
+            <div id="result"></div>
         </main>
 
         <footer class="footer" lang="en">
