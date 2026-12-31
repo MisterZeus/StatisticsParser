@@ -98,7 +98,7 @@ StatisticsParser/
 - `npm run dev` - Start development server
 - `npm run build` - Create production build
 - `npm run preview` - Preview production build
-- `npm run test` - Run Vitest tests once
+- `npm run test` - Run Vitest in watch mode (`npm test -- --run` runs the tests once)
 - `npm run coverage` - Run tests with coverage
 
 ### Contributing

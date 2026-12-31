@@ -83,6 +83,21 @@ describe('input that used to stop parsing', () => {
     });
 });
 
+describe('segment lines', () => {
+    const rows = segments => parseData([io('A'), io('A', segments), io('B')].join('\n'), langEn).data[0].data
+        .map(row => [row.rownumber, row.table, row.logical, row.segmentreads, row.segmentskipped]);
+
+    it('should join the row above, even when they are zero, without skipping a row number', () => {
+        expect(rows('Segment reads 0, segment skipped 0.')).toEqual([[1, 'A', 2, 0, 0], [2, 'B', 2, 0, 0]]);
+        expect(rows('Segment reads 3, segment skipped 1.')).toEqual([[1, 'A', 2, 3, 1], [2, 'B', 2, 0, 0]]);
+    });
+
+    it('should not be added to a different table', () => {
+        const [group] = parseData([io('A'), io('B', 'Segment reads 3, segment skipped 1.')].join('\n'), langEn).data;
+        expect(group.data.map(row => [row.table, row.segmentreads])).toEqual([['A', 0], ['B', 3]]);
+    });
+});
+
 describe('wide tables', () => {
     it('should keep header, rows and totals in one table, so all of it scrolls together', () => {
         const container = show(io('T')).querySelector('.dt-container');

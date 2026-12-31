@@ -10,6 +10,7 @@ December 31, 2026
 - Fixed input that stopped parsing: text ending at a time heading, text starting with a segment line, and unknown columns.
 - The example text and the "Copied!" message follow the chosen language.
 - Pressing Copy Result twice no longer leaves the button on "Copied!".
+- Columnstore lines with no segment reads no longer add an extra row of zeros, and row numbers no longer skip after segment lines.
 - Fixed the Back button needing an extra press.
 - Wide tables on phones can be swiped sideways from anywhere, including the header and totals row.
 - The page's language tag follows the chosen language, and error text has enough contrast.

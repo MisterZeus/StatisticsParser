@@ -3496,7 +3496,7 @@ Table 'Orders'. Scan count 1, logical reads 12, physical reads 13, read-ahead re
                             },
                             {
                                 "rowtype": 1,
-                                "rownumber": 3,
+                                "rownumber": 2,
                                 "linenumber": 2,
                                 "table": "TradesColumnStore",
                                 "nostats": false,
@@ -3723,7 +3723,7 @@ Table 'Orders'. Scan count 1, logical reads 12, physical reads 13, read-ahead re
                             },
                             {
                                 "rowtype": 1,
-                                "rownumber": 3,
+                                "rownumber": 2,
                                 "linenumber": 14,
                                 "table": "Worktable",
                                 "nostats": false,

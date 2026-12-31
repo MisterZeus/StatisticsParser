@@ -1,6 +1,6 @@
 {
     "langvalue" : "it",
-    "langname" : "Italian" ,
+    "langname" : "Italiano" ,
     "table" : "Tabella",
     "scan" : ["conteggio analisi"],
     "logical" : ["letture logiche"],

@@ -521,7 +521,6 @@ function parseData(text, lang) {
     let prevRowType = rowEnum.None;
     const parsedData = { data: [] };
     let currentGroupObj = null;
-    let rowNumber = 0;
     let rowData = null;
     let ioColumns = [];
     let ioTotalColumns = [];
@@ -546,7 +545,6 @@ function parseData(text, lang) {
                 let values = null;
 
                 if (prevRowType !== rowEnum.IO) {
-                    rowNumber = 0;
                     ioColumns = [];
 
                     currentGroupObj = {
@@ -564,14 +562,15 @@ function parseData(text, lang) {
                 values = lineData.values;
 
                 tableCount += 1;
-                rowNumber += 1;
-                rowData = loadStatsIOInfo(i, rowNumber, lineData.columns, values, lang);
+                rowData = loadStatsIOInfo(i, currentGroupObj.data.length + 1, lineData.columns, values, lang);
 
-                // If the row has segment reads or skipped, add the values to the last row in the current group.
+                // A line with only segment counts, even zeros, belongs to the same table's row above it.
                 // Pasted text can start at the segment line, and then there is no earlier row.
-                if (currentGroupObj.data.length > 0 && (rowData.segmentreads > 0 || rowData.segmentskipped > 0)) {
-                    currentGroupObj.data[currentGroupObj.data.length - 1].segmentreads = rowData.segmentreads;
-                    currentGroupObj.data[currentGroupObj.data.length - 1].segmentskipped = rowData.segmentskipped;
+                const lastRow = currentGroupObj.data.at(-1);
+                const segmentColumns = [columnIOEnum.Table, columnIOEnum.SegmentReads, columnIOEnum.SegmentSkipped];
+                if (lastRow?.table === rowData.table && lineData.columns.every(column => segmentColumns.includes(column))) {
+                    lastRow.segmentreads = rowData.segmentreads;
+                    lastRow.segmentskipped = rowData.segmentskipped;
                 } else {
                     currentGroupObj.data.push(rowData);
                 }
