@@ -16,7 +16,6 @@ import {
 export async function initalizeDocument() {
     const urlParams = new URLSearchParams(window.location.search);
     const languageType = urlParams.get('lang') || 'en';
-    const urlStatsOutput = urlParams.get('data');
 
     // Initialize language
     window.langText = await initializeLanguage(languageType);
@@ -58,8 +57,17 @@ export async function initalizeDocument() {
     });
 
     // Parse URL-provided data after all handlers have been registered.
-    if (urlStatsOutput !== null && urlStatsOutput !== '') {
-        document.getElementById("statiotext").value = urlStatsOutput;
-        parseText(window.langText);
-    }
+    // Browsers never send the part after # to a server, so #data= keeps the statistics private.
+    // Older ?data= links still work, but the web host receives their text.
+    const getHashData = () => new URLSearchParams(window.location.hash.slice(1)).get('data');
+    const showLinkedData = data => {
+        if (data) {
+            document.getElementById("statiotext").value = data;
+            parseText(window.langText);
+        }
+    };
+    showLinkedData(getHashData() || urlParams.get('data'));
+
+    // Opening another #data= link in the same tab does not reload the page
+    window.addEventListener('hashchange', () => showLinkedData(getHashData()));
 }

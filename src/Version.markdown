@@ -4,6 +4,7 @@
 December 31, 2026
 
 - Privacy: The visitor counter no longer loads when the page is opened with a `?data=` link, because it would have recorded the pasted statistics.
+- Privacy: Links can now carry statistics after `#data=`, which browsers do not send to the web server. Older `?data=` links still work.
 - Parse and compile times are no longer labelled as execution times.
 - Completion times show the server's own time instead of the viewer's.
 - Fixed input that stopped parsing: text ending at a time heading, text starting with a segment line, and unknown columns.

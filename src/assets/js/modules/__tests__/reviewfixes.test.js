@@ -24,11 +24,14 @@ describe('visitor counter', () => {
     it('should load on ordinary visits', () => {
         expect(counterFor('')).toBe(1);
         expect(counterFor('?lang=es')).toBe(1);
+        expect(counterFor('#main-content')).toBe(1);
     });
 
     it('should never load when the address carries pasted statistics', () => {
         expect(counterFor('?data=Table%20secret')).toBe(0);
         expect(counterFor('?lang=es&data=Table%20secret')).toBe(0);
+        expect(counterFor('#data=Table%20secret')).toBe(0);
+        expect(counterFor('?lang=es#data=Table%20secret')).toBe(0);
     });
 });
 
@@ -118,6 +121,35 @@ describe('page', () => {
         await switchTo('es');
         expect(window.history.length).toBe(before);
         expect(window.location.search).toBe('?lang=es');
+    });
+
+    it.each(['#data=', '?data='])('should show the statistics in a %s link', async prefix => {
+        const text = `${io('100% & #1 + más')}\n${io('U')}`;
+        window.history.replaceState({}, '', `/${prefix}${encodeURIComponent(text)}`);
+        await initalizeDocument();
+        expect(textarea().value).toBe(text);
+        expect(document.getElementById('result').textContent).toContain('100% & #1 + más');
+
+        // The link survives a language switch
+        await switchTo('es');
+        expect(window.location.href).toContain(prefix.slice(1) + 'Table');
+    });
+
+    it('should prefer #data= when a link has both', async () => {
+        window.history.replaceState({}, '', '/?data=old#data=new');
+        await initalizeDocument();
+        expect(textarea().value).toBe('new');
+    });
+
+    it('should follow a new #data= link in an open page, and leave text alone for other anchors', async () => {
+        window.location.hash = `data=${encodeURIComponent(io('Second'))}`;
+        await vi.waitFor(() => expect(textarea().value).toBe(io('Second')));
+
+        textarea().value = 'typed since';
+        const moved = new Promise(resolve => window.addEventListener('hashchange', resolve, { once: true }));
+        window.location.hash = 'main-content';
+        await moved;
+        expect(textarea().value).toBe('typed since');
     });
 
     it('should set the page language', async () => {

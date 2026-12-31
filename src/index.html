@@ -12,10 +12,10 @@
         <link rel="stylesheet" href="./styles/styles.scss">
 
         <!-- GoatCounter records the page address and referrer, so visits that carry
-            pasted statistics in ?data= are not counted at all -->
+            pasted statistics in #data= or ?data= are not counted at all -->
         <meta name="referrer" content="strict-origin">
         <script>
-            if (!new URLSearchParams(location.search).has('data')) {
+            if (![location.search, location.hash.slice(1)].some(part => new URLSearchParams(part).has('data'))) {
                 const counter = document.createElement('script');
                 counter.dataset.goatcounter = 'https://greeky.goatcounter.com/count';
                 counter.async = true;

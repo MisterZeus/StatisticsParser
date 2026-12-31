@@ -11,10 +11,10 @@
         <link href="favicon.png" rel="icon" type="image/png" />
 
         <!-- GoatCounter records the page address and referrer, so visits that carry
-            pasted statistics in ?data= are not counted at all -->
+            pasted statistics in #data= or ?data= are not counted at all -->
         <meta name="referrer" content="strict-origin">
         <script>
-            if (!new URLSearchParams(location.search).has('data')) {
+            if (![location.search, location.hash.slice(1)].some(part => new URLSearchParams(part).has('data'))) {
                 const counter = document.createElement('script');
                 counter.dataset.goatcounter = 'https://greeky.goatcounter.com/count';
                 counter.async = true;
@@ -24,7 +24,7 @@
                 document.head.append(counter);
             }
         </script>
-      <script type="module" crossorigin src="./assets/main-DSk0vpY-.js"></script>
+      <script type="module" crossorigin src="./assets/main-DglKc6q2.js"></script>
       <link rel="modulepreload" crossorigin href="./assets/bootstrap.esm-CxLK70hI.js">
       <link rel="stylesheet" crossorigin href="./assets/bootstrap-BRlzKIfK.css">
     </head>

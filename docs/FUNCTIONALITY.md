@@ -13,7 +13,7 @@ You can paste output from one or both commands, and from multiple queries at onc
 
 ## Input
 
-Paste raw SQL Server statistics output directly into the text area. The tool also supports loading statistics via a URL parameter (`?data=...`), which allows sharing a pre-populated view with others.
+Paste raw SQL Server statistics output directly into the text area. The tool also supports loading statistics from the page address (`#data=...`, with the text URL-encoded), which allows sharing a pre-populated view with others. Browsers do not send the part after `#` to the server. Older `?data=...` links still work, but the server hosting the page receives their text.
 
 A built-in **Show Example** option populates the text area with sample output so you can explore what the results look like before using your own data.
 
