@@ -208,7 +208,8 @@ function parseIOStatLine(line, lang) {
     // Match pattern: Table 'TableName'. Rest of stats...
     const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const tablePattern = escapeRegex(lang.table);
-    const tableMatch = line.match(new RegExp(`${tablePattern}\\s+(['"])(.*?)\\1`));
+    // The closing quote is the one before the period, so names may contain quotes and periods
+    const tableMatch = line.match(new RegExp(`${tablePattern}\\s+(['"])(.*?)\\1(?=[.\\s]|$)`));
     const tableName = tableMatch ? tableMatch[2] : '';
     const afterTable = tableMatch
         ? line.substring(tableMatch.index + tableMatch[0].length)

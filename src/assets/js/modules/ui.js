@@ -1,5 +1,6 @@
 import {
     getTableScrollbarPreference,
+    getTempTableNamePreference,
     toggleStoredBoolean
 } from './storage.js';
 import { parseData } from './parser.js';
@@ -66,7 +67,7 @@ export function parseText(lang) {
     const iotext = document.getElementById("statiotext").value;
     const showScrollbar = getTableScrollbarPreference();
     const parsedData = parseData(iotext, lang);
-    displayParsedData(parsedData, showScrollbar, lang);
+    displayParsedData(parsedData, showScrollbar, lang, getTempTableNamePreference());
 
     if (lang.buttonclearresult) {
         document.getElementById("clearButton").textContent = lang.buttonclearresult;
@@ -99,13 +100,52 @@ export function initializeScrollToTop() {
     });
 }
 
+let restoreDisplayedTableNames = null;
+
+/**
+ * Returns the element Copy Result copies. Table names that are shortened on
+ * screen are swapped for their full names until restoreCopyTarget() runs, so
+ * the clipboard always gets the full names.
+ * @returns {HTMLElement} The result container
+ */
+export function getCopyTarget() {
+    restoreCopyTarget();
+
+    const resultElement = document.getElementById('result');
+    const cells = [...(resultElement?.querySelectorAll?.('td[data-full-name]') ?? [])];
+    const displayed = cells.map(td => td.textContent);
+
+    cells.forEach(td => {
+        td.textContent = td.dataset.fullName;
+    });
+
+    restoreDisplayedTableNames = () => {
+        cells.forEach((td, i) => {
+            td.textContent = displayed[i];
+        });
+    };
+
+    return resultElement;
+}
+
+/**
+ * Puts the displayed (shortened) table names back after a copy
+ */
+export function restoreCopyTarget() {
+    if (restoreDisplayedTableNames) {
+        restoreDisplayedTableNames();
+        restoreDisplayedTableNames = null;
+    }
+}
+
 /**
  * Initializes clipboard functionality
  * @param {Object} lang - Language object for button text
  */
 export async function copyResultText() {
-    const result = document.getElementById('result');
+    const result = getCopyTarget();
     const text = result?.innerText || result?.textContent || '';
+    restoreCopyTarget();
 
     if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(text);
@@ -141,6 +181,19 @@ export function initializeClipboard(lang) {
             }, 2000);
         } catch (error) {
             console.error('Failed to copy text:', error);
+        }
+    });
+}
+
+/**
+ * Shows the checkmark next to the selected temp table name option
+ * @param {string} mode - 'queryName', 'shorten' or 'doNotChange'
+ */
+export function updateTempTableNameChecks(mode) {
+    document.querySelectorAll('[data-temp-table-names]').forEach(item => {
+        const check = item.querySelector('.bi-check');
+        if (check) {
+            check.style.display = item.dataset.tempTableNames === mode ? '' : 'none';
         }
     });
 }

@@ -33,7 +33,8 @@ vi.mock('../assets/js/modules/ui.js', () => ({
     clearResult: vi.fn(),
     clearResultElement: vi.fn(),
     includeExample: vi.fn(),
-    toggleCheckmark: vi.fn()
+    toggleCheckmark: vi.fn(),
+    updateTempTableNameChecks: vi.fn()
 }));
 
 describe('initalizeDocument', () => {

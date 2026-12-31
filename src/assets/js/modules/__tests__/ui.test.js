@@ -15,6 +15,7 @@ import { parseData } from '../parser.js';
 // Mock storage module
 vi.mock('../storage.js', () => ({
     getTableScrollbarPreference: vi.fn().mockReturnValue(true),
+    getTempTableNamePreference: vi.fn().mockReturnValue('queryName'),
     toggleStoredBoolean: vi.fn().mockReturnValue(true)
 }));
 

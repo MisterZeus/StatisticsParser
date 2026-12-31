@@ -5,8 +5,13 @@
 import { initializeLanguage } from './assets/js/modules/language.js';
 import {
     initializeUI,
-    parseText
+    parseText,
+    updateTempTableNameChecks
 } from './assets/js/modules/ui.js';
+import {
+    getTempTableNamePreference,
+    setTempTableNamePreference
+} from './assets/js/modules/storage.js';
 
 export async function initalizeDocument() {
     const urlParams = new URLSearchParams(window.location.search);
@@ -24,6 +29,22 @@ export async function initalizeDocument() {
             e.preventDefault();
             window.langText = await initializeLanguage(this.dataset.lang);
             if (document.getElementById("statiotext").value) {
+                parseText(window.langText);
+            }
+        });
+    });
+
+    // Temp table names option
+    updateTempTableNameChecks(getTempTableNamePreference());
+
+    document.querySelectorAll('[data-temp-table-names]').forEach(element => {
+        element.addEventListener('click', function (e) {
+            e.preventDefault();
+            setTempTableNamePreference(this.dataset.tempTableNames);
+            updateTempTableNameChecks(getTempTableNamePreference());
+
+            // Redraw results that are already showing
+            if (document.getElementById('result').children.length > 0) {
                 parseText(window.langText);
             }
         });
