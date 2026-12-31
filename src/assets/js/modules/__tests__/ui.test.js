@@ -238,6 +238,7 @@ describe('UI Module', () => {
 
         it('should handle successful copy', async () => {
             initializeClipboard({
+                buttoncopyresult: 'Copy Result',
                 buttoncopyresultmessage: 'Copied!'
             });
 

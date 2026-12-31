@@ -7,23 +7,32 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="Parse SQL Server STATISTICS IO and STATISTICS TIME output in your browser">
 
-        <!-- Le styles testing -->
-        <link href="./favicon.png" rel="icon" type="image/png">
+        <!-- Le styles -->
+        <link href="favicon.png" rel="icon" type="image/png" />
 
-
-        <script type="module" src="./assets/main-CnusRee8.js"></script>
-        <link rel="modulepreload" href="./assets/bootstrap.esm-VvGp_hgs.js">
-        <link rel="stylesheet" href="./assets/bootstrap-if4kWyQ1.css">
-        <script data-goatcounter="https://greeky.goatcounter.com/count" async
-            src="https://gc.zgo.at/count.v5.js"
-            integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
-            crossorigin="anonymous"></script>
+        <!-- GoatCounter records the page address and referrer, so visits that carry
+            pasted statistics in ?data= are not counted at all -->
+        <meta name="referrer" content="strict-origin">
+        <script>
+            if (!new URLSearchParams(location.search).has('data')) {
+                const counter = document.createElement('script');
+                counter.dataset.goatcounter = 'https://greeky.goatcounter.com/count';
+                counter.async = true;
+                counter.src = 'https://gc.zgo.at/count.v5.js';
+                counter.integrity = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
+                counter.crossOrigin = 'anonymous';
+                document.head.append(counter);
+            }
+        </script>
+      <script type="module" crossorigin src="./assets/main-DSk0vpY-.js"></script>
+      <link rel="modulepreload" crossorigin href="./assets/bootstrap.esm-CxLK70hI.js">
+      <link rel="stylesheet" crossorigin href="./assets/bootstrap-BRlzKIfK.css">
     </head>
 
     <body>
-        <a class="skip-link visually-hidden-focusable" href="#main-content">Skip to main content</a>
+        <a class="skip-link visually-hidden-focusable" lang="en" href="#main-content">Skip to main content</a>
 
-        <nav class="navbar navbar-dark bg-dark navbar-expand-lg fixed-top" aria-label="Primary navigation">
+        <nav class="navbar navbar-dark bg-dark navbar-expand-lg fixed-top" lang="en" aria-label="Primary navigation">
             <div class="container">
                 <a class="navbar-brand" href="index.html">Statistics Parser</a>
                 <button class="navbar-toggler" type="button"
@@ -57,12 +66,10 @@
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end"
                                 aria-labelledby="languageDropdown">
-                                <li><a class="dropdown-item" href="#"
-                                        data-lang="en">English</a></li>
-                                <li><a class="dropdown-item" href="#"
-                                        data-lang="es">Spanish</a></li>
-                                <li><a class="dropdown-item" href="#"
-                                        data-lang="it">Italian</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="es">Spanish</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="it">Italian</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="pt-br">Portuguese (Brazil)</a></li>
                             </ul>
                         </li>
                     </ul>
@@ -71,9 +78,9 @@
         </nav>
 
         <main class="container" id="main-content">
-            <h1>Statistics Parser</h1>
+            <h1 lang="en">Statistics Parser</h1>
             <div class="d-flex align-items-center justify-content-between">
-                <div style="width:520px" id="introText">
+                <div class="intro-text" id="introText" lang="en">
                     Sometimes, reading SQL Server output from Statistics IO and
                     Statistics Time can be a total drag. This page will help
                     with that. Just paste in the output of Statistics IO and/or
@@ -87,15 +94,14 @@
             </div>
 
             <form aria-label="Statistics parser">
-                <label class="form-label" for="statiotext">SQL Server Statistics IO or Time output</label>
+                <label class="form-label" lang="en" for="statiotext">SQL Server Statistics IO or Time output</label>
                 <textarea id="statiotext" class="form-control" rows="10"></textarea>
                 <div class="button-padding">
-                    <div style="float: left">
+                    <div class="button-padding__parse">
                         <button id="parseButton" type="button"
                             class="btn btn-primary">Parse</button>
                     </div>
-                    <div class="btn-group button-inner-margin"
-                        style="float: right">
+                    <div class="btn-group button-inner-margin button-padding__options">
                         <button class="btn btn-light dropdown-toggle"
                             type="button" data-bs-toggle="dropdown"
                             aria-label="Statistics parser options"
@@ -117,9 +123,29 @@
                                     <span id="exampleText">Show Example
                                         Statistics IO Output</span>
                                 </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header" id="tempTableNamesText">Temp Table Names</h6></li>
+                            <li><a class="dropdown-item" href="#" role="button" data-temp-table-names="queryName">
+                                    <span class="bi-check"
+                                        style="display:none"
+                                        aria-hidden="true">&#10003;</span>
+                                    <span id="tempTableNamesQueryText">Query names</span>
+                                </a></li>
+                            <li><a class="dropdown-item" href="#" role="button" data-temp-table-names="shorten">
+                                    <span class="bi-check"
+                                        style="display:none"
+                                        aria-hidden="true">&#10003;</span>
+                                    <span id="tempTableNamesShortenText">Shorten names</span>
+                                </a></li>
+                            <li><a class="dropdown-item" href="#" role="button" data-temp-table-names="doNotChange">
+                                    <span class="bi-check"
+                                        style="display:none"
+                                        aria-hidden="true">&#10003;</span>
+                                    <span id="tempTableNamesNoChangeText">Do not change names</span>
+                                </a></li>
                         </ul>
                     </div>
-                    <div style="float: right">
+                    <div class="button-padding__clear">
                         <button id="clearButton" type="button"
                             class="btn btn-light">Clear Text</button>
                     </div>
@@ -137,7 +163,7 @@
             <div id="result" aria-live="polite"></div>
         </main>
 
-        <footer class="footer">
+        <footer class="footer" lang="en">
             <div class="container">
                 <p>Built and maintained by Richie Rump (<a
                         href="https://bsky.app/profile/jorriss.bsky.social">BlueSky
@@ -149,6 +175,7 @@
 
         <!-- Scripts -->
 
+        
 
         <!-- Add this before </body> -->
         <button id="scrollToTop" class="scroll-to-top"

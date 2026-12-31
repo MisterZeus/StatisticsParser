@@ -30,28 +30,23 @@ function formatMs(milliseconds) {
 }
 
 function formatExtendedTimestamp(text, locale = 'en') {
-    // Extract the fractional seconds and offset manually
-    const match = text.match(/^(.+T\d{2}:\d{2}:\d{2})\.(\d+)([+-]\d{2}:\d{2})$/);
+    // Keep the server's own clock time and offset; only the date's format depends on the language
+    const match = text.match(/^(.+)T(\d{2}:\d{2}:\d{2}\.\d+) ?([+-]\d{2}:\d{2})$/);
 
     if (match) {
-        const [_, baseISO, fractional, offset] = match;
-
-        // Rebuild a valid ISO string with only milliseconds for Luxon parsing
-        const truncatedISO = `${baseISO}.${fractional.substring(0, 3)}${offset}`;
-        const date = new Date(truncatedISO);
+        const [, day, time, offset] = match;
+        const date = new Date(`${day}T00:00:00Z`);
         if (!Number.isNaN(date.getTime())) {
             const datePart = new Intl.DateTimeFormat(locale, {
                 month: 'numeric',
                 day: 'numeric',
-                year: 'numeric'
+                year: 'numeric',
+                timeZone: 'UTC'
             }).format(date);
-            const timePart = `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}:${String(date.getSeconds()).padStart(2, '0')}`;
-            return `${datePart} ${timePart}.${fractional} ${offset}`;
+            return `${datePart} ${time} ${offset}`;
         }
-        
-    } else {
-        return text;
     }
+    return text;
 }
 
 // How temp table names are shown. These match the Temp Table Names option in
@@ -129,7 +124,7 @@ function createDataTable(tableid, data, columns, showScrollbar = false) {
         ordering: true,
         searching: false,
         paging: false,
-        scrollY: showScrollbar ? '200px' : false,
+        scrollY: showScrollbar ? '200px' : '', // any other value, even false, splits the table into three
         scrollCollapse: showScrollbar ? true : false,
         order: [[0, 'asc']] // Default sort by row number
     });
@@ -459,7 +454,7 @@ function displayIOTable(rowdata, columns, lang) {
 function displayTimeTable(data, lang) {
     const columns = [
         { 
-            data: lang.executiontime,
+            data: data.rowtype === rowEnum.CompileTime ? lang.compiletime : lang.executiontime,
             title: '',
             headerClassName: 'statsio-column statsio-column-timetype',
             className: 'statsio-column-timetype'

@@ -32,10 +32,10 @@ async function getLanguageText(languageType = 'en') {
         
         const langText = await response.json();
         
-        // Update URL without refresh
+        // Update URL without refresh. Replacing the entry keeps the Back button working.
         const url = new URL(window.location.href);
         url.searchParams.set('lang', languageType);
-        window.history.pushState({}, '', url);
+        window.history.replaceState({}, '', url);
         
         return langText;
     } catch (error) {
@@ -55,6 +55,8 @@ async function getLanguageText(languageType = 'en') {
  */
 function updateUIElements(langText) {
     const resultElement = document.getElementById("result");
+
+    if (langText.langvalue) document.documentElement.lang = langText.langvalue;
 
     // Update text elements
     const exampleText = document.getElementById("exampleText");
@@ -105,6 +107,7 @@ function updateUIElements(langText) {
     const languageDropdown = document.getElementById("languageDropdown");
     if (languageDropdown) {
         languageDropdown.textContent = langText.langname || "Language";
+        languageDropdown.lang = langText.langvalue || 'en';
     }
 }
 

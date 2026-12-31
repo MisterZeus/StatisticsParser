@@ -64,7 +64,7 @@ Alongside the tables, the tool also surfaces:
 
 - **Rows affected** — displayed inline wherever it appears in the output
 - **Error messages** — SQL Server `Msg` errors are shown highlighted
-- **Completion time** — statement completion timestamps, formatted in a locale-aware way
+- **Completion time** — statement completion timestamps, shown in the server's own time with its UTC offset, with the date in the chosen language's format
 
 ## Display Options
 

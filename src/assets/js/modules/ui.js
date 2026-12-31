@@ -171,13 +171,14 @@ export function initializeClipboard(lang) {
     const button = document.getElementById('copyResultButton');
     if (!button) return;
 
+    let restoreTimer;
     button.addEventListener('click', async () => {
-        const originalText = button.textContent;
         try {
             await copyResultText();
-            button.textContent = lang.buttoncopyresultmessage;
-            setTimeout(() => {
-                button.textContent = originalText;
+            button.textContent = (window.langText || lang).buttoncopyresultmessage;
+            clearTimeout(restoreTimer);
+            restoreTimer = setTimeout(() => {
+                button.textContent = (window.langText || lang).buttoncopyresult;
             }, 2000);
         } catch (error) {
             console.error('Failed to copy text:', error);
@@ -249,7 +250,7 @@ function setupButtonHandlers(lang) {
     const exampleOption = document.getElementById('exampleOptionCheck')?.parentElement;
     if (exampleOption) exampleOption.onclick = function(e) {
         e.preventDefault();
-        includeExample(true, lang);
+        includeExample(true, window.langText || lang);
     };
 
     // Scrollbar option

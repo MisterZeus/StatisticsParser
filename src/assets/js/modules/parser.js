@@ -252,7 +252,9 @@ function determineIOColumns(line, lang) {
                 column: columnIOEnum.NotFound,
                 value: 0
             };
-        });
+        })
+        // Skip columns this version does not know, so the ones it does know still show
+        .filter(r => r.column !== columnIOEnum.NotFound);
 
     return {
         columns: [columnIOEnum.Table, ...result.map(r => r.column)],
@@ -325,7 +327,7 @@ function loadStatsIOInfo(linenumber, rownumber, columns, values, lang) {
 }
 
 
-function getTimeData(linenumber, line, cputime, elapsedtime, milliseconds, rowtype) {
+function getTimeData(linenumber, line = '', cputime, elapsedtime, milliseconds, rowtype) {
     const section = line.split(',');
     if (section.length < 2) return null;
     const re = processTimeRegEx(cputime, milliseconds);
@@ -438,7 +440,9 @@ function determineRowsAffected(line, langrowsaffected) {
 }
 
 function determineRowType(strRow, lang) {
-    if (strRow.trim().substring(0, lang.table.length) === lang.table) {
+    // A line that starts with "Table" but has no known statistics is ordinary text
+    if (strRow.trim().substring(0, lang.table.length) === lang.table
+        && determineIOColumns(strRow.trim(), lang).columns.length > 1) {
         return rowEnum.IO;
     } else if (strRow.trim() === lang.executiontime) {
         return rowEnum.ExecutionTime;
@@ -563,8 +567,9 @@ function parseData(text, lang) {
                 rowNumber += 1;
                 rowData = loadStatsIOInfo(i, rowNumber, lineData.columns, values, lang);
 
-                // If the row has segment reads or skipped, add the values to the last row in the current group
-                if (rowData.segmentreads > 0 || rowData.segmentskipped > 0) {
+                // If the row has segment reads or skipped, add the values to the last row in the current group.
+                // Pasted text can start at the segment line, and then there is no earlier row.
+                if (currentGroupObj.data.length > 0 && (rowData.segmentreads > 0 || rowData.segmentskipped > 0)) {
                     currentGroupObj.data[currentGroupObj.data.length - 1].segmentreads = rowData.segmentreads;
                     currentGroupObj.data[currentGroupObj.data.length - 1].segmentskipped = rowData.segmentskipped;
                 } else {
@@ -576,9 +581,12 @@ function parseData(text, lang) {
                 break;
 
             case rowEnum.ExecutionTime:
-                i += 1;
-                rowData = getTimeData(i, lines[i], lang.cputime, lang.elapsedtime, lang.milliseconds, rowEnum.ExecutionTime);
-                if (rowData !== null) {
+                rowData = getTimeData(i + 1, lines[i + 1], lang.cputime, lang.elapsedtime, lang.milliseconds, rowEnum.ExecutionTime);
+                if (rowData === null) {
+                    // No times follow, so keep the heading as text and parse the next line normally
+                    parsedData.data.push(getTextInfo(i, line));
+                } else {
+                    i += 1;
                     const isSummary = determineSummaryRow(rowData, executionTotal, compileTotal);
                     rowData.summary = isSummary;
 
@@ -591,9 +599,11 @@ function parseData(text, lang) {
                 break;
 
             case rowEnum.CompileTime:
-                i += 1;
-                rowData = getTimeData(i, lines[i], lang.cputime, lang.elapsedtime, lang.milliseconds, rowEnum.CompileTime);
-                if (rowData !== null) {
+                rowData = getTimeData(i + 1, lines[i + 1], lang.cputime, lang.elapsedtime, lang.milliseconds, rowEnum.CompileTime);
+                if (rowData === null) {
+                    parsedData.data.push(getTextInfo(i, line));
+                } else {
+                    i += 1;
                     parsedData.data.push(rowData);
                     compileTotal.cpu += rowData.cpu;
                     compileTotal.elapsed += rowData.elapsed;
@@ -610,9 +620,11 @@ function parseData(text, lang) {
             case rowEnum.Error:
                 rowData = getErrorData(i, line);
                 parsedData.data.push(rowData);
-                i += 1;
-                rowData = getErrorData(i, lines[i]);
-                parsedData.data.push(rowData);
+                if (i + 1 < lines.length) {
+                    i += 1;
+                    rowData = getErrorData(i, lines[i]);
+                    parsedData.data.push(rowData);
+                }
                 break;
 
             case rowEnum.CompletionTime:

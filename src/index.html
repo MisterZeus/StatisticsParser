@@ -11,16 +11,26 @@
         <link href="favicon.png" rel="icon" type="image/png" />
         <link rel="stylesheet" href="./styles/styles.scss">
 
-        <script data-goatcounter="https://greeky.goatcounter.com/count" async
-            src="https://gc.zgo.at/count.v5.js"
-            integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
-            crossorigin="anonymous"></script>
+        <!-- GoatCounter records the page address and referrer, so visits that carry
+            pasted statistics in ?data= are not counted at all -->
+        <meta name="referrer" content="strict-origin">
+        <script>
+            if (!new URLSearchParams(location.search).has('data')) {
+                const counter = document.createElement('script');
+                counter.dataset.goatcounter = 'https://greeky.goatcounter.com/count';
+                counter.async = true;
+                counter.src = 'https://gc.zgo.at/count.v5.js';
+                counter.integrity = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
+                counter.crossOrigin = 'anonymous';
+                document.head.append(counter);
+            }
+        </script>
     </head>
 
     <body>
-        <a class="skip-link visually-hidden-focusable" href="#main-content">Skip to main content</a>
+        <a class="skip-link visually-hidden-focusable" lang="en" href="#main-content">Skip to main content</a>
 
-        <nav class="navbar navbar-dark bg-dark navbar-expand-lg fixed-top" aria-label="Primary navigation">
+        <nav class="navbar navbar-dark bg-dark navbar-expand-lg fixed-top" lang="en" aria-label="Primary navigation">
             <div class="container">
                 <a class="navbar-brand" href="index.html">Statistics Parser</a>
                 <button class="navbar-toggler" type="button"
@@ -66,9 +76,9 @@
         </nav>
 
         <main class="container" id="main-content">
-            <h1>Statistics Parser</h1>
+            <h1 lang="en">Statistics Parser</h1>
             <div class="d-flex align-items-center justify-content-between">
-                <div class="intro-text" id="introText">
+                <div class="intro-text" id="introText" lang="en">
                     Sometimes, reading SQL Server output from Statistics IO and
                     Statistics Time can be a total drag. This page will help
                     with that. Just paste in the output of Statistics IO and/or
@@ -82,7 +92,7 @@
             </div>
 
             <form aria-label="Statistics parser">
-                <label class="form-label" for="statiotext">SQL Server Statistics IO or Time output</label>
+                <label class="form-label" lang="en" for="statiotext">SQL Server Statistics IO or Time output</label>
                 <textarea id="statiotext" class="form-control" rows="10"></textarea>
                 <div class="button-padding">
                     <div class="button-padding__parse">
@@ -151,7 +161,7 @@
             <div id="result" aria-live="polite"></div>
         </main>
 
-        <footer class="footer">
+        <footer class="footer" lang="en">
             <div class="container">
                 <p>Built and maintained by Richie Rump (<a
                         href="https://bsky.app/profile/jorriss.bsky.social">BlueSky

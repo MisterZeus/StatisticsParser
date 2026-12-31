@@ -92,8 +92,13 @@ td {
     font-size: 20px;
 }
 
+/* Wide tables scroll sideways inside their own box on small screens */
+#result .dt-container {
+    overflow-x: auto;
+}
+
 .error-text {
-    color: red;
+    color: #c00000;
     font-weight: bold;
 }
 

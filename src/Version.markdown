@@ -1,5 +1,19 @@
 # StatisticsIOParser Version History #
 
+## MisterZeus fork, review fixes ##
+December 31, 2026
+
+- Privacy: The visitor counter no longer loads when the page is opened with a `?data=` link, because it would have recorded the pasted statistics.
+- Parse and compile times are no longer labelled as execution times.
+- Completion times show the server's own time instead of the viewer's.
+- Fixed input that stopped parsing: text ending at a time heading, text starting with a segment line, and unknown columns.
+- The example text and the "Copied!" message follow the chosen language.
+- Pressing Copy Result twice no longer leaves the button on "Copied!".
+- Fixed the Back button needing an extra press.
+- Wide tables on phones can be swiped sideways from anywhere, including the header and totals row.
+- The page's language tag follows the chosen language, and error text has enough contrast.
+- Builds use relative links, so `dist/` can be copied to the live site as it is.
+
 ## MisterZeus fork, on top of 0.6.0 ##
 November 22, 2026
 

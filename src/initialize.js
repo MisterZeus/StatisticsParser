@@ -27,8 +27,15 @@ export async function initalizeDocument() {
     document.querySelectorAll('[data-lang]').forEach(element => {
         element.addEventListener('click', async function (e) {
             e.preventDefault();
+            const oldExample = window.langText.sampleoutput;
             window.langText = await initializeLanguage(this.dataset.lang);
-            if (document.getElementById("statiotext").value) {
+
+            // Swap an unedited example for the new language's one. Textareas turn \r\n into \n.
+            const textarea = document.getElementById("statiotext");
+            if (oldExample && textarea.value === oldExample.replace(/\r\n?/g, '\n')) {
+                textarea.value = window.langText.sampleoutput;
+            }
+            if (textarea.value) {
                 parseText(window.langText);
             }
         });

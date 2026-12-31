@@ -42,10 +42,10 @@ npx vitest run src/assets/js/modules/__tests__/parser.test.js
 
 **Language files** live in [src/public/data/](src/public/data/) (`languagetext-en.json`, `-es.json`, `-it.json`, `-pt-br.json`). They contain both UI strings and the parsing keywords (e.g., `lang.table`) used to match SQL Server output in different locales. Always update all four language files when adding new text.
 
-**URL parameters:** `?lang=es` switches language; `?data=<encoded>` pre-populates the textarea.
+**URL parameters:** `?lang=es` switches language; `?data=<encoded>` pre-populates the textarea. GoatCounter must not load on `?data=` visits, because it records the page address.
 
 ## Build Configuration Notes
 
-[vite.config.js](vite.config.js) sets `root` to `src/` and outputs to `../dist/`. It injects Google Analytics from `.env.json` (not committed) and replaces `__VERSIONNUMBER__` with the version from `package.json`.
+[vite.config.js](vite.config.js) sets `root` to `src/` and outputs to `../dist/`. The live GitHub Pages site is served from the repository root, so after a build copy the contents of `dist/` there and delete the old files in `assets/`. It injects Google Analytics from `.env.json` (not committed) and replaces `__VERSIONNUMBER__` with the version from `package.json`.
 
 Tests run under JSDOM (configured in [vitest.config.js](vitest.config.js)) with a 10-second timeout.

@@ -65,7 +65,7 @@ describe('Language Module', () => {
             vi.stubGlobal('fetch', vi.fn());
             vi.stubGlobal('window', {
                 location: { href: 'http://localhost' },
-                history: { pushState: vi.fn() }
+                history: { replaceState: vi.fn() }
             });
         });
 
@@ -89,7 +89,7 @@ describe('Language Module', () => {
             const result = await getLanguageText('es');
             expect(result).toEqual(mockLangText);
             expect(global.fetch).toHaveBeenCalledWith('./data/languagetext-es.json');
-            expect(window.history.pushState).toHaveBeenCalled();
+            expect(window.history.replaceState).toHaveBeenCalled();
         });
 
         it('should fallback to English on error', async () => {
@@ -161,7 +161,7 @@ describe('Language Module', () => {
             vi.stubGlobal('fetch', vi.fn());
             vi.stubGlobal('window', {
                 location: { href: 'http://localhost' },
-                history: { pushState: vi.fn() }
+                history: { replaceState: vi.fn() }
             });
         });
 

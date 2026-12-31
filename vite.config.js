@@ -24,6 +24,7 @@ try {
 
 export default defineConfig(({ command }) => ({
   root: 'src',
+  base: './', // relative links, because GitHub Pages serves the site from a subfolder
   build: {
     outDir: '../dist',
     emptyOutDir: true,
